@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Pama Studio</title>
+    <link href="main.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="css/custom.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Giga&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+    <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#777777" />
+    <meta name="msapplication-TileColor" content="#999999" />
+    <meta name="theme-color" content="#999999" />
+    <style>
+      .form {
+        border: 1px solid #f1f1f1;
+        padding: 1em;
+        box-shadow: 0 4px 8px 0 rgba(22, 22, 26, 0.18);
+      }
+      @media screen and (min-with: 768px) {
+        .form {
+          width: 58%;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="fixed-top">
+      <div class="navbar">
+        <a class="navbar-brand" href="index.html">Pama Studio</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar">
+          <span class="toggle-label">Buka Menu</span><span class="toggle-label-close">Tutup Menu</span><span class="toggle-icon"><span class="line"></span><span class="line"></span></span>
+        </button>
+      </div>
+      <ul id="nav">
+        <li class="nav-item active"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item active"><a class="nav-link" href="tentang.html">Tentang</a></li>
+        <li class="nav-item active"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
+        <li class="nav-item active"><a class="nav-link" href="reservasi.html">Reservasi</a></li>
+        <li class="nav-item active"><a class="nav-link" href="hubungi.html">Hubungi Kami</a></li>
+        <li class="nav-item active"><a class="nav-link" href="lokasi.html">Lokasi</a></li>
+      </ul>
+    </header>
+    <main>
+      <section>
+        <div class="container py-6">
+          <div class="form" style="width: 40rem">
+            <form action="send.html" method="post">
+              <fieldset disabled><label for="nama_produk">Nama Produk:</label> <input type="text" name="nama_produk" class="form-control" id="nama_produk" required /><br /><br /></fieldset>
+              <label for="deskripsi">Deskripsi:</label>
+              <fieldset disabled><textarea name="deskripsi" class="form-control" id="deskripsi" required></textarea><br /><br /></fieldset>
+              <fieldset disabled><label for="harga">Harga:</label> <input type="text" name="harga" class="form-control" id="harga" required /><br /><br /></fieldset>
+              <label for="tanggal">Tanggal Pemesanan:</label>
+              <input type="date" name="tanggal" class="form-control" id="tanggal" style="width: 14rem" required /><br /><br />
+              <label for="waktu">Waktu Pemesanan:</label>
+              <input type="time" name="waktu" class="form-control" id="waktu" style="width: 14rem" required /><br /><br />
+
+              <input type="button" class="btn btn-primary" value="Submit" onclick="kirimWhatsApp()" />
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container-fluid p-5">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="social">
+            <a class="trigger" href="#">Ikuti</a>
+            <ul class="social-nav">
+              <li><a target="_blank" href="https://www.instagram.com/pamastudio.id/">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="copy">2023 &copy; Pama Studio. All rights reserved</div>
+          <a class="to-top" href="#">
+            <svg class="bi" width="32" height="32" fill="currentColor">
+              <use xlink:href="images/bootstrap-icons.svg#chevron-compact-up"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="main.bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script>
+      function kirimWhatsApp() {
+        var nama_produk = document.getElementById('nama_produk').value;
+        var deskripsi = document.getElementById('deskripsi').value;
+        var harga = document.getElementById('harga').value;
+        var tanggal = document.getElementById('tanggal').value;
+        var waktu = document.getElementById('waktu').value;
+
+        var pesan = 'Nama Produk: ' + nama_produk + '\n' + 'Deskripsi: ' + deskripsi + '\n' + 'Harga: ' + harga + '\n' + 'Tanggal Pemesanan: ' + tanggal + '\n' + 'Waktu Pemesanan: ' + waktu;
+
+        var linkWhatsApp = 'https://wa.me/6282139275148?text=' + encodeURIComponent(pesan);
+
+        // Buka jendela WhatsApp dengan pesan yang sudah disiapkan
+        window.open(linkWhatsApp, '_blank');
+      }
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Mengisi input otomatis saat halaman dimuat
+        document.getElementById('nama_produk').value = 'Paket-GRUOP';
+        document.getElementById('deskripsi').value = '6 orang persesi + 15 menit sesi Foto + 2+1 print foto + All Soft File ';
+        document.getElementById('harga').value = 'Rp.65.000';
+      });
+    </script>
+  </body>
+</html>
